@@ -116,14 +116,14 @@ export function ProductPage() {
   if (isLoading) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 h-4 w-36 animate-pulse rounded bg-zinc-200" />
+        <div className="mb-6 h-4 w-36 animate-pulse rounded bg-zinc-200 dark:bg-[#1C1C24]" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="aspect-[4/5] animate-pulse rounded-2xl bg-zinc-200/80 lg:col-span-6" />
+          <div className="aspect-square animate-pulse rounded-2xl bg-zinc-200/80 dark:bg-[#1C1C24] lg:col-span-6" />
           <div className="space-y-4 lg:col-span-6">
-            <div className="h-4 w-24 animate-pulse rounded bg-zinc-200" />
-            <div className="h-8 w-3/4 animate-pulse rounded bg-zinc-200" />
-            <div className="h-7 w-36 animate-pulse rounded bg-zinc-200" />
-            <div className="h-24 w-full animate-pulse rounded-xl bg-zinc-100" />
+            <div className="h-4 w-24 animate-pulse rounded bg-zinc-200 dark:bg-[#1C1C24]" />
+            <div className="h-8 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-[#1C1C24]" />
+            <div className="h-7 w-36 animate-pulse rounded bg-zinc-200 dark:bg-[#1C1C24]" />
+            <div className="h-24 w-full animate-pulse rounded-xl bg-zinc-100 dark:bg-[#1C1C24]" />
           </div>
         </div>
       </div>
@@ -133,24 +133,24 @@ export function ProductPage() {
   if (error) {
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-16 text-center sm:px-6">
-        <div className="rounded-2xl border border-red-200 bg-white p-8">
-          <AlertCircle className="mx-auto h-8 w-8 text-[#DC2626]" />
-          <h1 className="mt-4 text-lg font-extrabold text-[#0B0B0D]">
+        <div className="rounded-2xl border border-red-200 bg-white p-8 dark:border-red-500/30 dark:bg-[#14141A]">
+          <AlertCircle className="mx-auto h-8 w-8 text-[#DC2626] dark:text-red-400" />
+          <h1 className="mt-4 text-lg font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
             Error al consultar el producto
           </h1>
-          <p className="mt-2 text-sm text-zinc-600">{error}</p>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-[#A1A1AA]">{error}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => void refresh()}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0B0B0D] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#DC2626]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0B0B0D] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#DC2626] dark:bg-[#DC2626] dark:hover:bg-[#EF4444]"
             >
               <RefreshCw className="h-4 w-4" />
               Reintentar
             </button>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#F4F4F5] dark:hover:bg-[#23232E]"
             >
               Volver al catálogo
             </Link>
@@ -163,17 +163,17 @@ export function ProductPage() {
   if (!product) {
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-16 text-center sm:px-6">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-8">
-          <h1 className="text-xl font-extrabold text-[#0B0B0D]">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-white/10 dark:bg-[#14141A]">
+          <h1 className="text-xl font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
             Producto no disponible
           </h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-zinc-600 dark:text-[#A1A1AA]">
             Esta referencia puede haberse agotado o ya no está publicada en el
             showroom.
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0B0B0D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#DC2626]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0B0B0D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#DC2626] dark:bg-[#DC2626] dark:hover:bg-[#EF4444]"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver al catálogo
@@ -215,7 +215,7 @@ export function ProductPage() {
       <div className="mb-6 flex items-center justify-between gap-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:text-[#0B0B0D]"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:text-[#0B0B0D] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
         >
           <ArrowLeft className="h-4 w-4" />
           Volver al catálogo
@@ -224,16 +224,18 @@ export function ProductPage() {
         <button
           type="button"
           onClick={() => void handleCopyProductLink()}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-[#0B0B0D]"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-[#0B0B0D] dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#F4F4F5] dark:hover:border-white/20 dark:hover:bg-[#23232E]"
         >
           {copiedLink ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
-              <span className="text-emerald-700">Enlace copiado</span>
+              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-emerald-700 dark:text-emerald-400">
+                Enlace copiado
+              </span>
             </>
           ) : (
             <>
-              <Link2 className="h-3.5 w-3.5 text-zinc-500" />
+              <Link2 className="h-3.5 w-3.5 text-zinc-500 dark:text-[#A1A1AA]" />
               <span>Copiar enlace del producto</span>
             </>
           )}
@@ -243,7 +245,7 @@ export function ProductPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {/* Image Column */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#F4F4F5]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-[#1C1C24]">
             {displayImageUrl && !imgError ? (
               <img
                 src={displayImageUrl}
@@ -256,7 +258,7 @@ export function ProductPage() {
             )}
 
             {selectedVariant?.is_last_unit && (
-              <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[#0B0B0D]/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              <span className="absolute left-4 top-4 inline-flex items-center rounded-full border border-white/15 bg-black/75 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
                 <span className="mr-1.5 h-2 w-2 rounded-full bg-[#DC2626]" />
                 Última unidad
               </span>
@@ -266,27 +268,27 @@ export function ProductPage() {
 
         {/* Details Column */}
         <div className="lg:col-span-6 lg:pl-4">
-          <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-7">
+          <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-white/10 dark:bg-[#14141A] sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-400 dark:text-[#A1A1AA]">
                 {product.vendor}
               </span>
               {product.product_type && (
                 <>
-                  <span className="text-zinc-300">•</span>
-                  <span className="text-xs font-medium text-zinc-500">
+                  <span className="text-zinc-300 dark:text-white/20">•</span>
+                  <span className="text-xs font-medium text-zinc-500 dark:text-[#A1A1AA]">
                     {product.product_type}
                   </span>
                 </>
               )}
             </div>
 
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B0B0D] dark:text-[#F4F4F5] sm:text-3xl">
               {product.title}
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#0B0B0D] sm:text-3xl">
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#0B0B0D] dark:text-[#F4F4F5] sm:text-3xl">
                 {formatCOP(selectedVariant?.price_cop ?? product.minPriceCop)}
               </p>
 
@@ -294,15 +296,15 @@ export function ProductPage() {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
                     selectedVariant.is_last_unit
-                      ? 'bg-red-50 text-[#DC2626] ring-1 ring-red-200'
-                      : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                      ? 'bg-red-50 text-[#DC2626] ring-1 ring-red-200 dark:bg-red-500/15 dark:text-red-400 dark:ring-red-500/30'
+                      : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30'
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       selectedVariant.is_last_unit
-                        ? 'bg-[#DC2626]'
-                        : 'bg-emerald-500'
+                        ? 'bg-[#DC2626] dark:bg-red-400'
+                        : 'bg-emerald-500 dark:bg-emerald-400'
                     }`}
                   />
                   {selectedVariant.is_last_unit
@@ -316,11 +318,11 @@ export function ProductPage() {
             {product.availableSizes.length > 0 && (
               <div className="mt-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-[#A1A1AA]">
                     {option1Label}
                   </span>
                   {selectedSize && (
-                    <span className="text-xs font-bold text-[#0B0B0D]">
+                    <span className="text-xs font-bold text-[#0B0B0D] dark:text-[#F4F4F5]">
                       Seleccionada: {selectedSize}
                     </span>
                   )}
@@ -336,8 +338,8 @@ export function ProductPage() {
                         onClick={() => setSelectedSize(size)}
                         className={`min-w-12 cursor-pointer rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all ${
                           isSelected
-                            ? 'bg-[#DC2626] text-white shadow-xs ring-2 ring-[#DC2626]/20'
-                            : 'border border-zinc-200 bg-[#FAFAFA] text-[#0B0B0D] hover:border-[#0B0B0D] hover:bg-white'
+                            ? 'bg-[#DC2626] text-white shadow-xs ring-2 ring-[#DC2626]/25'
+                            : 'border border-zinc-200 bg-[#FAFAFA] text-[#0B0B0D] hover:border-[#0B0B0D] hover:bg-white dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#F4F4F5] dark:hover:border-white/30 dark:hover:bg-[#23232E]'
                         }`}
                       >
                         {size}
@@ -352,11 +354,11 @@ export function ProductPage() {
             {colorsForSize.length > 1 && (
               <div className="mt-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-[#A1A1AA]">
                     {option2Label}
                   </span>
                   {selectedColor && (
-                    <span className="text-xs font-bold text-[#0B0B0D]">
+                    <span className="text-xs font-bold text-[#0B0B0D] dark:text-[#F4F4F5]">
                       {selectedColor}
                     </span>
                   )}
@@ -372,8 +374,8 @@ export function ProductPage() {
                         onClick={() => setSelectedColor(color)}
                         className={`cursor-pointer rounded-xl px-3.5 py-2 text-sm font-semibold transition-all ${
                           isSelected
-                            ? 'bg-[#0B0B0D] text-white'
-                            : 'border border-zinc-200 bg-[#FAFAFA] text-[#0B0B0D] hover:border-[#0B0B0D] hover:bg-white'
+                            ? 'bg-[#0B0B0D] text-white dark:bg-[#F4F4F5] dark:text-[#0B0B0F]'
+                            : 'border border-zinc-200 bg-[#FAFAFA] text-[#0B0B0D] hover:border-[#0B0B0D] hover:bg-white dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#F4F4F5] dark:hover:border-white/30 dark:hover:bg-[#23232E]'
                         }`}
                       >
                         {color}
@@ -386,11 +388,11 @@ export function ProductPage() {
 
             {/* Single color caption if present */}
             {colorsForSize.length === 1 && colorsForSize[0] && (
-              <div className="mt-5 text-xs text-zinc-500">
+              <div className="mt-5 text-xs text-zinc-500 dark:text-[#A1A1AA]">
                 <span className="font-semibold uppercase tracking-wider">
                   {option2Label}:
                 </span>{' '}
-                <span className="font-semibold text-[#0B0B0D]">
+                <span className="font-semibold text-[#0B0B0D] dark:text-[#F4F4F5]">
                   {colorsForSize[0]}
                 </span>
               </div>
@@ -402,7 +404,7 @@ export function ProductPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={maxReached}
-                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#DC2626] px-5 py-3.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500"
+                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#DC2626] px-5 py-3.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 dark:hover:bg-[#EF4444] dark:disabled:bg-[#1C1C24] dark:disabled:text-[#8E8E9A]"
               >
                 {addedFeedback ? (
                   <>
@@ -422,9 +424,11 @@ export function ProductPage() {
               </button>
 
               {qtyInCart > 0 && (
-                <p className="text-center text-xs font-medium text-zinc-500">
+                <p className="text-center text-xs font-medium text-zinc-500 dark:text-[#A1A1AA]">
                   Ya tienes{' '}
-                  <span className="font-bold text-[#0B0B0D]">{qtyInCart}</span>{' '}
+                  <span className="font-bold text-[#0B0B0D] dark:text-[#F4F4F5]">
+                    {qtyInCart}
+                  </span>{' '}
                   {qtyInCart === 1 ? 'unidad' : 'unidades'} de esta variante en
                   tu bolsa.
                 </p>
@@ -433,10 +437,10 @@ export function ProductPage() {
 
             {/* Catalog-only transparent note */}
             {isCatalogOnly && (
-              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-3.5">
+              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-3.5 dark:border-white/10 dark:bg-[#1A1A22]">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
-                <p className="text-xs leading-relaxed text-zinc-600">
-                  <strong className="font-bold text-[#0B0B0D]">
+                <p className="text-xs leading-relaxed text-zinc-600 dark:text-[#A1A1AA]">
+                  <strong className="font-bold text-[#0B0B0D] dark:text-[#F4F4F5]">
                     Checkout en línea próximamente:
                   </strong>{' '}
                   puedes armar tu bolsa para estimar el total ahora mismo. Muy
@@ -446,20 +450,20 @@ export function ProductPage() {
             )}
 
             {/* Shipping info */}
-            <div className="mt-6 space-y-3 border-t border-zinc-100 pt-5 text-xs text-zinc-600">
+            <div className="mt-6 space-y-3 border-t border-zinc-100 pt-5 text-xs text-zinc-600 dark:border-white/10 dark:text-[#A1A1AA]">
               <div className="flex items-start gap-2.5">
-                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 dark:text-[#8E8E9A]" />
                 <p>
-                  <strong className="font-semibold text-[#0B0B0D]">
+                  <strong className="font-semibold text-[#0B0B0D] dark:text-[#F4F4F5]">
                     Envío al cobro a toda Colombia:
                   </strong>{' '}
                   {STORE_CONFIG.shipping.estimatedCodNote}
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 dark:text-[#8E8E9A]" />
                 <p>
-                  <strong className="font-semibold text-[#0B0B0D]">
+                  <strong className="font-semibold text-[#0B0B0D] dark:text-[#F4F4F5]">
                     Recogida en Cali ($ 0):
                   </strong>{' '}
                   {STORE_CONFIG.shipping.pickupNote}

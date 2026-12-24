@@ -13,7 +13,7 @@ export function LegalPage({ doc }: LegalPageProps) {
     <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         to="/"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:text-[#0B0B0D]"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:text-[#0B0B0D] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
       >
         <ArrowLeft className="h-4 w-4" />
         Volver al catálogo
@@ -22,15 +22,15 @@ export function LegalPage({ doc }: LegalPageProps) {
       {/* Sub-navigation across legal pages */}
       <nav
         aria-label="Documentos legales"
-        className="mt-5 flex flex-wrap gap-2 border-b border-zinc-200 pb-4"
+        className="mt-5 flex flex-wrap gap-2 border-b border-zinc-200 pb-4 dark:border-white/10"
       >
         <NavLink
           to="/terminos"
           className={({ isActive }) =>
             `rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
               isActive
-                ? 'bg-[#0B0B0D] text-white'
-                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D]'
+                ? 'bg-[#0B0B0D] text-white dark:bg-[#DC2626] dark:text-white'
+                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D] dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#A1A1AA] dark:hover:border-white/20 dark:hover:text-[#F4F4F5]'
             }`
           }
         >
@@ -41,8 +41,8 @@ export function LegalPage({ doc }: LegalPageProps) {
           className={({ isActive }) =>
             `rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
               isActive
-                ? 'bg-[#0B0B0D] text-white'
-                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D]'
+                ? 'bg-[#0B0B0D] text-white dark:bg-[#DC2626] dark:text-white'
+                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D] dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#A1A1AA] dark:hover:border-white/20 dark:hover:text-[#F4F4F5]'
             }`
           }
         >
@@ -53,8 +53,8 @@ export function LegalPage({ doc }: LegalPageProps) {
           className={({ isActive }) =>
             `rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
               isActive
-                ? 'bg-[#0B0B0D] text-white'
-                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D]'
+                ? 'bg-[#0B0B0D] text-white dark:bg-[#DC2626] dark:text-white'
+                : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-[#0B0B0D] dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#A1A1AA] dark:hover:border-white/20 dark:hover:text-[#F4F4F5]'
             }`
           }
         >
@@ -62,13 +62,13 @@ export function LegalPage({ doc }: LegalPageProps) {
         </NavLink>
       </nav>
 
-      <article className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+      <article className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-white/10 dark:bg-[#14141A] sm:p-8">
         {doc === 'terminos' && <TerminosContent />}
         {doc === 'cambios' && <CambiosContent />}
         {doc === 'privacidad' && <PrivacidadContent />}
 
-        <div className="mt-8 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-4 text-xs text-zinc-600 space-y-1">
-          <p className="font-bold text-[#0B0B0D]">
+        <div className="mt-8 space-y-1 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-4 text-xs text-zinc-600 dark:border-white/10 dark:bg-[#1A1A22] dark:text-[#A1A1AA] [&_strong]:text-[#0B0B0D] dark:[&_strong]:text-[#F4F4F5]">
+          <p className="font-bold text-[#0B0B0D] dark:text-[#F4F4F5]">
             Datos de identificación y contacto del comercio
           </p>
           <p>
@@ -100,18 +100,18 @@ export function LegalPage({ doc }: LegalPageProps) {
 
 function TerminosContent() {
   return (
-    <div className="space-y-5 text-sm leading-relaxed text-zinc-700">
+    <div className="space-y-5 text-sm leading-relaxed text-zinc-700 dark:text-[#A1A1AA] [&_h2]:text-[#0B0B0D] dark:[&_h2]:text-[#F4F4F5] [&_strong]:text-[#0B0B0D] dark:[&_strong]:text-[#F4F4F5]">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626] dark:text-[#EF4444]">
           Marco legal — Colombia
         </p>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] dark:text-[#F4F4F5] sm:text-3xl">
           Términos y Condiciones de Uso y Compra
         </h1>
       </header>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           1. Identificación del comercio y alcance
         </h2>
         <p>
@@ -126,7 +126,7 @@ function TerminosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           2. Precios, disponibilidad e inventario en vivo
         </h2>
         <p>
@@ -140,7 +140,7 @@ function TerminosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           3. Modalidades de entrega y envío al cobro
         </h2>
         <ul className="list-disc space-y-1.5 pl-5">
@@ -158,7 +158,7 @@ function TerminosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           4. Medios de pago y seguridad
         </h2>
         <p>
@@ -169,7 +169,7 @@ function TerminosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           5. Atención al cliente y PQR
         </h2>
         <p>
@@ -184,18 +184,18 @@ function TerminosContent() {
 
 function CambiosContent() {
   return (
-    <div className="space-y-5 text-sm leading-relaxed text-zinc-700">
+    <div className="space-y-5 text-sm leading-relaxed text-zinc-700 dark:text-[#A1A1AA] [&_h2]:text-[#0B0B0D] dark:[&_h2]:text-[#F4F4F5] [&_strong]:text-[#0B0B0D] dark:[&_strong]:text-[#F4F4F5]">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626] dark:text-[#EF4444]">
           Estatuto del Consumidor — Ley 1480 de 2011
         </p>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] dark:text-[#F4F4F5] sm:text-3xl">
           Política de Cambios, Garantías y Derecho de Retracto
         </h1>
       </header>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           1. Derecho de retracto (Art. 47, Ley 1480 de 2011)
         </h2>
         <p>
@@ -211,7 +211,7 @@ function CambiosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           2. Cambios de talla o referencia
         </h2>
         <p>
@@ -226,7 +226,7 @@ function CambiosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           3. Garantía legal por calidad o idoneidad
         </h2>
         <p>
@@ -240,7 +240,7 @@ function CambiosContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           4. ¿Cómo radicar una solicitud?
         </h2>
         <p>
@@ -256,18 +256,18 @@ function CambiosContent() {
 
 function PrivacidadContent() {
   return (
-    <div className="space-y-5 text-sm leading-relaxed text-zinc-700">
+    <div className="space-y-5 text-sm leading-relaxed text-zinc-700 dark:text-[#A1A1AA] [&_h2]:text-[#0B0B0D] dark:[&_h2]:text-[#F4F4F5] [&_strong]:text-[#0B0B0D] dark:[&_strong]:text-[#F4F4F5]">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626] dark:text-[#EF4444]">
           Protección de datos — Ley 1581 de 2012
         </p>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0B0B0D] dark:text-[#F4F4F5] sm:text-3xl">
           Política de Privacidad y Tratamiento de Datos Personales
         </h1>
       </header>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           1. Responsable del tratamiento
         </h2>
         <p>
@@ -280,7 +280,7 @@ function PrivacidadContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           2. Datos recolectados y finalidades
         </h2>
         <p>
@@ -303,7 +303,7 @@ function PrivacidadContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           3. Derechos de los titulares
         </h2>
         <p>
@@ -316,7 +316,7 @@ function PrivacidadContent() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-extrabold text-[#0B0B0D]">
+        <h2 className="text-base font-extrabold text-[#0B0B0D] dark:text-[#F4F4F5]">
           4. Canales para ejercer tus derechos
         </h2>
         <p>
